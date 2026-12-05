@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars. That file is gitignored.
+# This stack is a reference for a test tenant. The default state is report-only.
+
+# tenant_id = "00000000-0000-0000-0000-000000000000"
+
+policy_state = "enabledForReportingButNotEnforced"
+
+# Require two object IDs before any policy can move to "enabled".
+# break_glass_user_object_ids = [
+#   "00000000-0000-0000-0000-000000000000",
+#   "00000000-0000-0000-0000-000000000000",
+# ]
+
+# Enforce a single policy after its report-only results are understood.
+# policy_state_overrides = {
+#   block_legacy_authentication = "enabled"
+# }

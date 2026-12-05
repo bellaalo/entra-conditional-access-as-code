@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  terraform:
+    name: terraform fmt, validate, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - name: Format
+        working-directory: terraform
+        run: terraform fmt -check -recursive
+      - name: Init
+        working-directory: terraform
+        run: terraform init -backend=false -input=false
+      - name: Validate
+        working-directory: terraform
+        run: terraform validate -no-color
+      - name: Test
+        working-directory: terraform
+        run: terraform test -no-color
+
+  drift:
+    name: drift unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python -m pip install pytest
+      - name: Test
+        run: python -m pytest -q
+
+  plan:
+    name: terraform plan
+    needs: terraform
+    # Fork pull requests can change this file before a token would be issued.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - name: Init
+        working-directory: terraform
+        run: terraform init -backend=false -input=false
+      - name: Plan with workload identity
+        if: vars.AZURE_CLIENT_ID != '' && vars.AZURE_TENANT_ID != ''
+        working-directory: terraform
+        env:
+          ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+          ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          ARM_USE_OIDC: "true"
+        run: terraform plan -input=false -lock=false -no-color
+      - name: Plan not configured
+        if: vars.AZURE_CLIENT_ID == '' || vars.AZURE_TENANT_ID == ''
+        run: echo "OIDC plan skipped. Set repository variables AZURE_CLIENT_ID and AZURE_TENANT_ID. Static plan coverage is terraform test. See docs/oidc-workload-identity.md."

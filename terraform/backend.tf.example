@@ -1,0 +1,16 @@
+# Remote state example. Rename to backend.tf only after the storage account
+# exists, then re-run terraform init. Authenticate with the same OIDC
+# federated credential used by the azuread provider. Do not use a storage key.
+#
+# The applying identity needs Storage Blob Data Contributor on this container.
+
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "rg-identity-tfstate-test"
+    storage_account_name = "stexampletfstate"
+    container_name       = "tfstate"
+    key                  = "entra-conditional-access.tfstate"
+    use_oidc             = true
+    use_azuread_auth     = true
+  }
+}
