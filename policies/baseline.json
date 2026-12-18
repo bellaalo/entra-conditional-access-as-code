@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Reference Conditional Access baseline for a Microsoft Entra ID test tenant. Every policy defaults to report-only. Replace documentation network ranges and review sensitive applications before any policy is enforced.",
+  "managedPrefixes": {
+    "policies": "CA0",
+    "namedLocations": "CA-NL-",
+    "groups": "CA-BreakGlass"
+  },
+  "sources": {
+    "verifiedOn": "2026-12-05",
+    "azureadProviderVersion": "3.10.0",
+    "conditionalAccessPolicy": "https://registry.terraform.io/providers/hashicorp/azuread/3.10.0/docs/resources/conditional_access_policy",
+    "namedLocation": "https://registry.terraform.io/providers/hashicorp/azuread/3.10.0/docs/resources/named_location",
+    "group": "https://registry.terraform.io/providers/hashicorp/azuread/3.10.0/docs/resources/group",
+    "authenticationStrengthPolicy": "https://registry.terraform.io/providers/hashicorp/azuread/3.10.0/docs/resources/authentication_strength_policy",
+    "graphListPolicies": "https://learn.microsoft.com/en-us/graph/api/conditionalaccessroot-list-policies?view=graph-rest-1.0",
+    "graphListNamedLocations": "https://learn.microsoft.com/en-us/graph/api/conditionalaccessroot-list-namedlocations?view=graph-rest-1.0",
+    "graphGrantControls": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccessgrantcontrols?view=graph-rest-1.0",
+    "graphSessionControls": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesssessioncontrols?view=graph-rest-1.0",
+    "graphSignInFrequency": "https://learn.microsoft.com/en-us/graph/api/resources/signinfrequencysessioncontrol?view=graph-rest-1.0",
+    "graphAuthenticationStrengths": "https://learn.microsoft.com/en-us/graph/api/authenticationstrengthroot-list-policies?view=graph-rest-1.0",
+    "adminPhishingResistant": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa",
+    "blockLegacyAuthentication": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-legacy-authentication",
+    "compliantDevice": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-policy-compliant-device",
+    "roleTemplateIds": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+    "nist80053": "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final",
+    "nist800207": "https://csrc.nist.gov/publications/detail/sp/800-207/final"
+  },
+  "authenticationStrengths": {
+    "multifactorAuthentication": {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "displayName": "Multifactor authentication"
+    },
+    "passwordlessMfa": {
+      "id": "00000000-0000-0000-0000-000000000003",
+      "displayName": "Passwordless MFA"
+    },
+    "phishingResistantMfa": {
+      "id": "00000000-0000-0000-0000-000000000004",
+      "displayName": "Phishing resistant MFA"
+    }
+  },
+  "privilegedRoles": [
+    {
+      "displayName": "Global Administrator",
+      "templateId": "62e90394-69f5-4237-9190-012177145e10"
+    },
+    {
+      "displayName": "Application Administrator",
+      "templateId": "9b895d92-2cd3-44c7-9d02-a6ac2d5ea5c3"
+    },
+    {
+      "displayName": "Authentication Administrator",
+      "templateId": "c4e39bd9-1100-46d3-8c65-fb160da0071f"
+    },
+    {
+      "displayName": "Billing Administrator",
+      "templateId": "b0f54661-2d74-4c50-afa3-1ec803f12efe"
+    },
+    {
+      "displayName": "Cloud Application Administrator",
+      "templateId": "158c047a-c907-4556-b7ef-446551a6b5f7"
+    },
+    {
+      "displayName": "Conditional Access Administrator",
+      "templateId": "b1be1c3e-b65d-4f19-8427-f6fa0d97feb9"
+    },
+    {
+      "displayName": "Exchange Administrator",
+      "templateId": "29232cdf-9323-42fd-ade2-1d097af3e4de"
+    },
+    {
+      "displayName": "Helpdesk Administrator",
+      "templateId": "729827e3-9c14-49f7-bb1b-9608f156bbb8"
+    },
+    {
+      "displayName": "Password Administrator",
+      "templateId": "966707d0-3269-4727-9be2-8c3a10f19b9d"
+    },
+    {
+      "displayName": "Privileged Authentication Administrator",
+      "templateId": "7be44c8a-adaf-4e2a-84d6-ab2649e08a13"
+    },
+    {
+      "displayName": "Privileged Role Administrator",
+      "templateId": "e8611ab8-c189-46e8-94e1-60213ab1f814"
+    },
+    {
+      "displayName": "Security Administrator",
+      "templateId": "194ae4cb-b126-40b2-bd5b-6091b380977d"
+    },
+    {
+      "displayName": "SharePoint Administrator",
+      "templateId": "f28a1f50-f6e7-4571-818b-6a12f2af6b6c"
+    },
+    {
+      "displayName": "User Administrator",
+      "templateId": "fe930be7-5e62-47db-91af-98c3a49a38b1"
+    }
+  ],
+  "sensitiveApplications": [
+    {
+      "appId": "797f4846-ba00-4fd7-ba43-dac1f8f63013",
+      "displayName": "Microsoft Azure Management"
+    },
+    {
+      "appId": "00000002-0000-0ff1-ce00-000000000000",
+      "displayName": "Office 365 Exchange Online"
+    },
+    {
+      "appId": "00000003-0000-0ff1-ce00-000000000000",
+      "displayName": "Office 365 SharePoint Online"
+    }
+  ],
+  "groups": [
+    {
+      "key": "break_glass",
+      "displayName": "CA-BreakGlass-Exclusions",
+      "description": "Emergency access accounts excluded from every Conditional Access policy in this baseline. Membership is not managed by Terraform."
+    }
+  ],
+  "namedLocations": [
+    {
+      "key": "corporate_egress",
+      "displayName": "CA-NL-Corporate-Trusted-Egress",
+      "type": "ip",
+      "trusted": true,
+      "ipRanges": ["203.0.113.0/24"],
+      "countriesAndRegions": null,
+      "includeUnknownCountriesAndRegions": null,
+      "comment": "RFC 5737 TEST-NET-3 documentation prefix. It does not match production traffic. Replace it in a private overlay before relying on this location."
+    },
+    {
+      "key": "guest_wifi",
+      "displayName": "CA-NL-Untrusted-Guest-Network",
+      "type": "ip",
+      "trusted": false,
+      "ipRanges": ["198.51.100.0/24"],
+      "countriesAndRegions": null,
+      "includeUnknownCountriesAndRegions": null,
+      "comment": "RFC 5737 TEST-NET-2 documentation prefix. CA007 targets this location so the committed demo cannot match a real network."
+    },
+    {
+      "key": "example_country",
+      "displayName": "CA-NL-Example-Country-Placeholder",
+      "type": "country",
+      "trusted": null,
+      "ipRanges": null,
+      "countriesAndRegions": ["AQ"],
+      "includeUnknownCountriesAndRegions": false,
+      "comment": "Schema example only. Antarctica (AQ) is used so the placeholder does not describe a real workforce. No policy references this location."
+    }
+  ],
+  "policies": [
+    {
+      "key": "require_phishing_resistant_mfa_for_admins",
+      "displayName": "CA001 - Require phishing-resistant MFA for privileged roles",
+      "state": "enabledForReportingButNotEnforced",
+      "conditions": {
+        "clientAppTypes": ["all"],
+        "applications": {
+          "includeApplications": ["All"],
+          "excludeApplications": []
+        },
+        "users": {
+          "scope": "privilegedRoles",
+          "excludeGroups": ["group:break_glass"],
+          "excludeUsers": ["users:break_glass"]
+        },
+        "signInRiskLevels": [],
+        "userRiskLevels": [],
+        "locations": null
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": null,
+        "authenticationStrength": "phishingResistantMfa"
+      },
+      "sessionControls": null
+    },
+    {
+      "key": "block_legacy_authentication",
+      "displayName": "CA002 - Block legacy authentication",
+      "state": "enabledForReportingButNotEnforced",
+      "conditions": {
+        "clientAppTypes": ["exchangeActiveSync", "other"],
+        "applications": {
+          "includeApplications": ["All"],
+          "excludeApplications": []
+        },
+        "users": {
+          "scope": "allUsers",
+          "excludeGroups": ["group:break_glass"],
+          "excludeUsers": ["users:break_glass"]
+        },
+        "signInRiskLevels": [],
+        "userRiskLevels": [],
+        "locations": null
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": ["block"],
+        "authenticationStrength": null
+      },
+      "sessionControls": null
+    },
+    {
+      "key": "require_compliant_device_for_sensitive_apps",
+      "displayName": "CA003 - Require a compliant device for sensitive applications",
+      "state": "enabledForReportingButNotEnforced",
+      "conditions": {
+        "clientAppTypes": ["browser", "mobileAppsAndDesktopClients"],
+        "applications": {
+          "includeApplications": ["apps:sensitive"],
+          "excludeApplications": []
+        },
+        "users": {
+          "scope": "allUsers",
+          "excludeGroups": ["group:break_glass"],
+          "excludeUsers": ["users:break_glass"]
+        },
+        "signInRiskLevels": [],
+        "userRiskLevels": [],
+        "locations": null
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": ["compliantDevice"],
+        "authenticationStrength": null
+      },
+      "sessionControls": null
+    },
+    {
+      "key": "require_phishing_resistant_mfa_for_high_sign_in_risk",
+      "displayName": "CA004 - Require phishing-resistant MFA for high sign-in risk",
+      "state": "enabledForReportingButNotEnforced",
+      "conditions": {
+        "clientAppTypes": ["all"],
+        "applications": {
+          "includeApplications": ["All"],
+          "excludeApplications": []
+        },
+        "users": {
+          "scope": "allUsers",
+          "excludeGroups": ["group:break_glass"],
+          "excludeUsers": ["users:break_glass"]
+        },
+        "signInRiskLevels": ["high"],
+        "userRiskLevels": [],
+        "locations": null
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": null,
+        "authenticationStrength": "phishingResistantMfa"
+      },
+      "sessionControls": {
+        "signInFrequency": 1,
+        "signInFrequencyPeriod": "hours"
+      }
+    },
+    {
+      "key": "require_mfa_for_medium_sign_in_risk",
+      "displayName": "CA005 - Require multifactor authentication for medium sign-in risk",
+      "state": "enabledForReportingButNotEnforced",
+      "conditions": {
+        "clientAppTypes": ["all"],
+        "applications": {
+          "includeApplications": ["All"],
+          "excludeApplications": []
+        },
+        "users": {
+          "scope": "allUsers",
+          "excludeGroups": ["group:break_glass"],
+          "excludeUsers": ["users:break_glass"]
+        },
+        "signInRiskLevels": ["medium"],
+        "userRiskLevels": [],
+        "locations": null
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": null,
+        "authenticationStrength": "multifactorAuthentication"
+      },
+      "sessionControls": null
+    },
+    {
+      "key": "require_password_change_for_high_user_risk",
+      "displayName": "CA006 - Require password change for high user risk",
+      "state": "enabledForReportingButNotEnforced",
+      "conditions": {
+        "clientAppTypes": ["all"],
+        "applications": {
+          "includeApplications": ["All"],
+          "excludeApplications": []
+        },
+        "users": {
+          "scope": "allUsers",
+          "excludeGroups": ["group:break_glass"],
+          "excludeUsers": ["users:break_glass"]
+        },
+        "signInRiskLevels": [],
+        "userRiskLevels": ["high"],
+        "locations": null
+      },
+      "grantControls": {
+        "operator": "AND",
+        "builtInControls": ["mfa", "passwordChange"],
+        "authenticationStrength": null
+      },
+      "sessionControls": null
+    },
+    {
+      "key": "require_compliant_device_on_untrusted_networks",
+      "displayName": "CA007 - Require a compliant device on untrusted networks",
+      "state": "enabledForReportingButNotEnforced",
+      "conditions": {
+        "clientAppTypes": ["browser", "mobileAppsAndDesktopClients"],
+        "applications": {
+          "includeApplications": ["All"],
+          "excludeApplications": []
+        },
+        "users": {
+          "scope": "allUsers",
+          "excludeGroups": ["group:break_glass"],
+          "excludeUsers": ["users:break_glass"]
+        },
+        "signInRiskLevels": [],
+        "userRiskLevels": [],
+        "locations": {
+          "includeLocations": ["location:guest_wifi"],
+          "excludeLocations": []
+        }
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": ["compliantDevice"],
+        "authenticationStrength": null
+      },
+      "sessionControls": null
+    }
+  ]
+}
