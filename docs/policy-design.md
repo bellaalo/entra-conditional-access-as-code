@@ -8,20 +8,9 @@ The machine-readable source is [`policies/baseline.json`](../policies/baseline.j
 
 Conditional Access does not stop at the first matching policy. Every matching policy contributes a result. A block from any applicable policy denies access. Otherwise the caller must satisfy the grant controls of every applicable policy. Exclusions are per policy: a break-glass account excluded from one policy is still subject to the others unless every policy excludes it. This baseline excludes the break-glass group and the break-glass user object IDs from every policy.
 
-```mermaid
-flowchart TD
-  request[Sign-in reaches Conditional Access]
-  request --> match[Evaluate every report-only or enabled policy whose conditions match]
-  match --> excluded{Break-glass user or group excluded on that policy?}
-  excluded -->|yes| skip[That policy does not contribute a decision]
-  excluded -->|no| hit[Policy contributes block or its grant controls]
-  skip --> combine[Combine every contributing policy]
-  hit --> combine
-  combine --> blocked{Any contributing policy is Block?}
-  blocked -->|yes| deny[Access would be blocked]
-  blocked -->|no| grants[Require every grant from the contributing policies]
-  grants --> allow[Access continues only if all grants succeed]
-```
+![How Entra combines Conditional Access policies](diagrams/ca-policy-evaluation.png)
+
+[Editable draw.io source](diagrams/ca-policy-evaluation.drawio)
 
 While the policies stay in report-only, the same evaluation is written to the sign-in log and access is not changed. Read those results before promoting any policy with `policy_state_overrides`.
 
@@ -83,7 +72,7 @@ The plan-time guardrail is `terraform_data.baseline_guardrails`. Report-only pla
 | `guest_wifi` | Untrusted IP | `198.51.100.0/24` (RFC 5737 TEST-NET-2) | CA007 |
 | `example_country` | Country | `AQ` | Not referenced by a policy |
 
-The committed ranges are documentation prefixes. They do not describe a real network, so applying this repository as-is and later enforcing CA007 cannot match production clients. Replace them in a private overlay, not by publishing real egress ranges in a fork you intend to keep public. Tests reject a committed baseline that leaves those prefixes.
+The committed ranges are documentation prefixes. They do not describe a real network, so applying this repository as-is and later enforcing CA007 cannot match production clients. Replace them in a private overlay, not by publishing real egress ranges in a fork you intend to keep public. Tests reject a committed baseline whose IP ranges sit outside those documentation prefixes.
 
 The country location exists so the `country` block of `azuread_named_location` is part of the tested configuration. `AQ` is a placeholder, not a recommendation about any country. Do not point a block control at it until the list is a decision you have written down.
 
