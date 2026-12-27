@@ -22,20 +22,9 @@ Every policy is `enabledForReportingButNotEnforced` unless you override one. Ter
 
 The design, including the NIST SP 800-53 Rev. 5 and NIST SP 800-207 mapping, is in [docs/policy-design.md](docs/policy-design.md).
 
-```mermaid
-flowchart LR
-  baseline["policies/baseline.json"]
-  terraform["Terraform azuread 3.10.0"]
-  entra["Test tenant"]
-  graph["Microsoft Graph v1.0"]
-  drift["ca-drift"]
-  baseline --> terraform
-  terraform -->|"OIDC, report-only by default"| entra
-  entra --> graph
-  graph --> drift
-  baseline --> drift
-  drift --> report["Drift report, exit 2 on difference"]
-```
+![Conditional Access as code and Graph drift detection pipeline](docs/diagrams/ca-as-code-pipeline.png)
+
+[Editable draw.io source](docs/diagrams/ca-as-code-pipeline.drawio)
 
 ## Layout
 
@@ -47,6 +36,7 @@ flowchart LR
 | `tests/` | Pytest coverage for drift, pagination, and the baseline invariants |
 | `docs/policy-design.md` | Control mapping and evaluation model |
 | `docs/oidc-workload-identity.md` | Federated credentials, no secrets in the repo |
+| `docs/diagrams/` | Editable draw.io sources and rendered PNG diagrams |
 | `.github/workflows/ci.yml` | fmt, validate, mocked plan tests, pytest, optional OIDC plan |
 
 ## Prerequisites
